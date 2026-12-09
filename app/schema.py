@@ -1,4 +1,7 @@
 from enum import Enum 
+from decimal import Decimal
+from pydantic import BaseModel
+from datetime import date as Date
 
 class Direction(str, Enum):
     debit = "debit"
@@ -29,3 +32,15 @@ class PaymentMethod(str, Enum):
 class Source(str, Enum):
     rules = "rules"
     llm = "llm"
+
+class TransactionRecord(BaseModel):
+    is_transaction : bool
+    amount : Decimal | None = None
+    direction : Direction | None = None
+    merchant : str | None = None
+    category : Category = Category.other
+    payment_method : PaymentMethod = PaymentMethod.other
+    date : Date | None = None
+    account_last4 : str | None = None
+    source : Source = Source.rules
+    needs_review : bool = False 
