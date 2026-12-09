@@ -14,7 +14,10 @@ class ParseRequest(BaseModel):
 
 @app.post("/parse")
 def parse(req: ParseRequest):
-    record = llm_parse(req.text)
+    try:
+        record = llm_parse(req.text)
+    except Exception:
+        raise HTTPException(status_code=502, detail="LLM failed, try again")
     if record is None:
         raise HTTPException(status_code=502, detail="LLM failed, try again")
     return record
